@@ -58,6 +58,7 @@ import com.lody.virtual.client.hook.proxies.restriction.RestrictionStub;
 import com.lody.virtual.client.hook.proxies.role.RoleManagerStub;
 import com.lody.virtual.client.hook.proxies.search.SearchManagerStub;
 import com.lody.virtual.client.hook.proxies.shortcut.ShortcutServiceStub;
+import com.lody.virtual.client.hook.proxies.telecom.TelecomManagerStub;
 import com.lody.virtual.client.hook.proxies.telephony.TelephonyRegistryStub;
 import com.lody.virtual.client.hook.proxies.telephony.TelephonyStub;
 import com.lody.virtual.client.hook.proxies.usage.UsageStatsManagerStub;
@@ -218,6 +219,8 @@ public final class InvocationStubManager {
 			if (Build.VERSION.SDK_INT >= TIRAMISU) {
 				addInjector(new LocaleManagerStub());
 			}
+
+			addInjector(new TelecomManagerStub());
 		}
 	}
 

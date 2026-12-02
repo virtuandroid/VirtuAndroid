@@ -86,6 +86,7 @@ class VectorManagerServiceImpl(val backingFile: File) : IVectorManagerService() 
             .launchIn(scope)
     }
 
+    // TODO maybe just change to MutableStateFlow of ModuleSettings?
     // There is only one module package across all users.
     private val _enabledModules = MutableStateFlow<Set<String>>(emptySet())
     private val _moduleAppScopes = MutableStateFlow<Map<String, Set<PackageID>>>(emptyMap())
