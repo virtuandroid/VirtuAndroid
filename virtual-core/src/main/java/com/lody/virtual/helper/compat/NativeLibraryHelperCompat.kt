@@ -19,12 +19,19 @@ object NativeLibraryHelperCompat {
     private fun copyNativeBinariesAfterL(apkFile: File, sharedLibraryDir: File?): Int {
         try {
             val handle = NativeLibraryHelper.Handle.create.call(apkFile) ?: return -1
+            // force extraction even if the manifest says false
+            runCatching {
+                val f = handle.javaClass.getDeclaredField("extractNativeLibs")
+                f.isAccessible = true
+                f.setBoolean(handle, true)
+            }
 
             var abi: String? = null
             val abiSet = getABIsFromApk(apkFile.absolutePath)
             if (abiSet.isEmpty()) {
                 return 0
             }
+
             val is64Bit = VMRuntime.is64Bit.call(VMRuntime.getRuntime.call())
             if (is64Bit && isVM64(abiSet)) {
                 if (Build.SUPPORTED_64_BIT_ABIS.size > 0) {
@@ -89,9 +96,11 @@ object NativeLibraryHelperCompat {
                     "arm64" -> {
                         "arm64-v8a"
                     }
+
                     "arm" -> {
                         "armeabi-v7a"
                     }
+
                     else -> {
                         it.name
                     }
