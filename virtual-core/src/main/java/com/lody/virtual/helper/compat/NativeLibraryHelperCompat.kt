@@ -13,7 +13,17 @@ object NativeLibraryHelperCompat {
     private val TAG: String = NativeLibraryHelperCompat::class.java.getSimpleName()
 
     fun copyNativeBinaries(apkFile: File, sharedLibraryDir: File?): Int {
-        return copyNativeBinariesAfterL(apkFile, sharedLibraryDir)
+        val result = copyNativeBinariesAfterL(apkFile, sharedLibraryDir)
+
+        // New Android security policy forces dynamic code to be readonly.
+        sharedLibraryDir?.walkTopDown()
+            ?.filter { it.isFile }
+            ?.toList()
+            ?.forEach {
+                it.setReadOnly()
+            }
+
+        return result
     }
 
     private fun copyNativeBinariesAfterL(apkFile: File, sharedLibraryDir: File?): Int {
