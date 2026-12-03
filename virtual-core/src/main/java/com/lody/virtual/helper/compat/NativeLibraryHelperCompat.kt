@@ -30,11 +30,11 @@ object NativeLibraryHelperCompat {
         try {
             val handle = NativeLibraryHelper.Handle.create.call(apkFile) ?: return -1
             // force extraction even if the manifest says false
-            runCatching {
-                val f = handle.javaClass.getDeclaredField("extractNativeLibs")
-                f.isAccessible = true
-                f.setBoolean(handle, true)
-            }
+//            runCatching {
+//                val f = handle.javaClass.getDeclaredField("extractNativeLibs")
+//                f.isAccessible = true
+//                f.setBoolean(handle, true)
+//            }
 
             var abi: String? = null
             val abiSet = getABIsFromApk(apkFile.absolutePath)
