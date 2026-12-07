@@ -297,6 +297,7 @@ public abstract class ClientTransactionHandler {
      *                       Used to check if we should report relaunch to WM.
      * */
     public abstract void reportRelaunch(IBinder token, PendingTransactionActions pendingActions);
+    public abstract void reportRelaunch(ActivityThread.ActivityClientRecord record);
 
     public abstract Map getActivitiesToBeDestroyed();
 

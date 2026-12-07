@@ -407,6 +407,11 @@ public class TransactionHandlerProxy extends ClientTransactionHandler {
     }
 
     @Override
+    public void reportRelaunch(ActivityClientRecord record) {
+        originalHandler.reportRelaunch(record);
+    }
+
+    @Override
     public Map getActivitiesToBeDestroyed() {
         return originalHandler.getActivitiesToBeDestroyed();
     }
