@@ -1,91 +1,91 @@
-package com.lody.virtual.client.hook.utils;
+package com.lody.virtual.client.hook.utils
 
-import android.os.Process;
-
-import com.lody.virtual.client.core.VirtualCore;
-import com.lody.virtual.helper.utils.ArrayUtils;
-
-import java.util.Arrays;
-import java.util.HashSet;
+import android.os.Process
+import com.lody.virtual.client.core.VirtualCore
+import com.lody.virtual.helper.utils.ArrayUtils
 
 /**
  * @author Lody
- *
  */
-public class MethodParameterUtils {
+object MethodParameterUtils {
+    @JvmStatic
+    fun <T> getFirstParam(args: Array<Any?>?, tClass: Class<T?>?): T? {
+        if (args == null) {
+            return null
+        }
+        val index = ArrayUtils.indexOfFirst(args, tClass)
+        if (index != -1) {
+            return args[index] as T?
+        }
+        return null
+    }
 
-	public static <T> T getFirstParam(Object[] args, Class<T> tClass) {
-		if (args == null) {
-			return null;
-		}
-		int index = ArrayUtils.indexOfFirst(args, tClass);
-		if (index != -1) {
-			return (T) args[index];
-		}
-		return null;
-	}
+    @JvmStatic
+    fun replaceFirstAppPkg(args: Array<Any?>?): String? {
+        if (args == null) {
+            return null
+        }
 
-	public static String replaceFirstAppPkg(Object[] args) {
-		if (args == null) {
-			return null;
-		}
-		int index = ArrayUtils.indexOfFirst(args, String.class);
-		if (index != -1) {
-			String pkg = (String) args[index];
-			args[index] = VirtualCore.get().getHostPkg();
-			return pkg;
-		}
-		return null;
-	}
+        val index = ArrayUtils.indexOfFirst(args, String::class.java)
 
-	public static String replaceLastAppPkg(Object[] args) {
-		int index = ArrayUtils.indexOfLast(args, String.class);
-		if (index != -1) {
-			String pkg = (String) args[index];
-			args[index] = VirtualCore.get().getHostPkg();
-			return pkg;
-		}
-		return null;
-	}
+        if (index != -1) {
+            val pkg = args[index] as String?
+            args[index] = VirtualCore.get().hostPkg
+            return pkg
+        }
+        return null
+    }
 
-	public static void replaceLastUid(Object[] args) {
-		int index = ArrayUtils.indexOfLast(args, Integer.class);
-		if (index != -1) {
-			int uid = (int) args[index];
-			if (uid == Process.myUid()) {
-				args[index] = VirtualCore.get().myUid();
-			}
-		}
-	}
+    @JvmStatic
+    fun replaceLastAppPkg(args: Array<Any?>): String? {
+        val index = ArrayUtils.indexOfLast(args, String::class.java)
+        if (index != -1) {
+            val pkg = args[index] as String?
+            args[index] = VirtualCore.get().hostPkg
+            return pkg
+        }
+        return null
+    }
 
-	public static String replaceSequenceAppPkg(Object[] args, int sequence) {
-		int index = ArrayUtils.indexOf(args, String.class, sequence);
-		if (index != -1) {
-			String pkg = (String) args[index];
-			args[index] = VirtualCore.get().getHostPkg();
-			return pkg;
-		}
-		return null;
-	}
+    @JvmStatic
+    fun replaceLastUid(args: Array<Any?>) {
+        val index = ArrayUtils.indexOfLast(args, Int::class.java)
+        if (index != -1) {
+            val uid = args[index] as Int
+            if (uid == Process.myUid()) {
+                args[index] = VirtualCore.get().myUid()
+            }
+        }
+    }
 
-	public static Class<?>[] getAllInterface(Class clazz){
-		HashSet<Class<?>> classes = new HashSet<>();
-		getAllInterfaces(clazz,classes);
-		Class<?>[] result=new Class[classes.size()];
-		classes.toArray(result);
-		return result;
-	}
+    @JvmStatic
+    fun replaceSequenceAppPkg(args: Array<Any?>, sequence: Int): String? {
+        val index = ArrayUtils.indexOf(args, String::class.java, sequence)
+        if (index != -1) {
+            val pkg = args[index] as String?
+            args[index] = VirtualCore.get().hostPkg
+            return pkg
+        }
+        return null
+    }
 
+    @JvmStatic
+    fun getAllInterface(clazz: Class<*>): Array<Class<*>?> {
+        val classes = HashSet<Class<*>?>()
+        getAllInterfaces(clazz, classes)
+        val result = arrayOfNulls<Class<*>>(classes.size)
+        classes.toArray(result)
+        return result
+    }
 
-	public static void getAllInterfaces(Class clazz, HashSet<Class<?>> interfaceCollection) {
-		Class<?>[] classes = clazz.getInterfaces();
-		if (classes.length != 0) {
-			interfaceCollection.addAll(Arrays.asList(classes));
-		}
-		if (clazz.getSuperclass() != Object.class) {
-			getAllInterfaces(clazz.getSuperclass(), interfaceCollection);
-		}
-	}
-
-
+    @JvmStatic
+    fun getAllInterfaces(clazz: Class<*>, interfaceCollection: HashSet<Class<*>?>) {
+        val classes = clazz.getInterfaces()
+        if (classes.size != 0) {
+            interfaceCollection.addAll(listOf<Class<*>?>(*classes))
+        }
+        if (clazz.getSuperclass() != Any::class.java) {
+            getAllInterfaces(clazz.getSuperclass(), interfaceCollection)
+        }
+    }
 }

@@ -26,7 +26,7 @@ import mirror.android.widget.Toast;
 public class NotificationManagerStub extends MethodInvocationProxy<MethodInvocationStub<IInterface>> {
 
     public NotificationManagerStub() {
-        super(new MethodInvocationStub<IInterface>(NotificationManager.getService.call()));
+        super(new MethodInvocationStub<>(NotificationManager.getService.call()));
     }
 
     @Override

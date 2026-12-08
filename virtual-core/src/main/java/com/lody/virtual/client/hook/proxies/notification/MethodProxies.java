@@ -115,19 +115,23 @@ class MethodProxies {
 
         @Override
         public Object call(Object who, Method method, Object... args) throws Throwable {
-            String pkg = MethodParameterUtils.replaceFirstAppPkg(args);
+            String pkg = MethodParameterUtils.replaceSequenceAppPkg(args, 1);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                MethodParameterUtils.replaceSequenceAppPkg(args, 2);
+            }
+
             if (getHostPkg().equals(pkg)) {
                 return method.invoke(who, args);
             }
-            
+
             int index_tag = 1;
             int index_id = 2;
 
-            if (Build.VERSION.SDK_INT >= 30) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 index_tag = 2;
                 index_id = 3;
             }
-            
+
             String tag = (String) args[index_tag];
             int id = (int) args[index_id];
 
