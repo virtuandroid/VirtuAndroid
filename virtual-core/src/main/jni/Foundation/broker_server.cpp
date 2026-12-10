@@ -463,6 +463,16 @@ static void open_core(Ctx &c, int dirfd, int path_arg, int flags, mode_t mode) {
     int e = prepare_path(c, dirfd, path_arg, !(flags & O_NOFOLLOW), need, false, p);
     FAIL_ON(e);
 
+    // TODO FIX!
+    // To my knowledge it is not possible to proxy this specific open syscall
+    // Therefore we need to continue here. This is a vulnerability!
+    // It should be fixed by moving the seccomp client startup to later in the
+    // process startup.
+    if (p.path == "/dev/binderfs/hwbinder") {
+        c.cont();
+        return;
+    }
+
     int fd = open_resolved(p.path.c_str(), flags | O_CLOEXEC, mode);
     if (fd < 0) return c.fail(errno);
     send_fd(c, fd, flags & O_CLOEXEC);

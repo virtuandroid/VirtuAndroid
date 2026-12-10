@@ -83,6 +83,7 @@ class StorageSandbox {
             "/apex", // System libraries such as libart.so
             "/sys",
             "/data/misc",
+            "/data/resource-cache",
             "/system_ext",
             "/odm", // For exec
             "/linkerconfig", // For exec
@@ -123,6 +124,7 @@ class StorageSandbox {
         redirectDirectory("/sys/class/net/wlan0/address", wifiMacAddressFile)
         redirectDirectory("/sys/class/net/eth0/address", wifiMacAddressFile)
         redirectDirectory("/sys/class/net/wifi/address", wifiMacAddressFile)
+        whitelistPaths(wifiMacAddressFile)
 
         whitelistPaths("/storage/emulated/0/Android/data/$hostPkg/${info.packageName}")
         redirectDirectory(
